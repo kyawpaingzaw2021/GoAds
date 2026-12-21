@@ -300,6 +300,7 @@ func handleStatsMyReply(ctx context.Context, b *tgbot.Bot, update *models.Update
 	sb.WriteString(fmt.Sprintf("❤️ Reactions : <b>%d</b>\n", s.Reactions))
 	sb.WriteString(fmt.Sprintf("📢 Ads View  : <b>%d</b>\n", s.AdsViewed))
 	sb.WriteString(fmt.Sprintf("🖱️ Clicks    : <b>%d</b>\n", s.Clicks))
+	sb.WriteString(fmt.Sprintf("📤 Shares    : <b>%d</b>\n", s.Shares))
 	sb.WriteString(fmt.Sprintf("🔗 Ads Join  : <b>%d</b>", s.AdsJoined))
 
 	var rows [][]models.InlineKeyboardButton
@@ -545,4 +546,29 @@ func handleAccountTransferDoCallback(ctx context.Context, b *tgbot.Bot, update *
 	phone := data[:lastUnderscore]
 	toUserID := data[lastUnderscore+1:]
 	handleAccountTransferDo(ctx, b, update, phone, toUserID)
+}
+
+
+// ═══════════════════════════════════════════════════════════
+// Share pct callbacks
+// ═══════════════════════════════════════════════════════════
+
+func handleSharePctMenuCallback(ctx context.Context, b *tgbot.Bot, update *models.Update) {
+	handleSharePctMenu(ctx, b, update)
+}
+
+func handleSharePctSetCallback(ctx context.Context, b *tgbot.Bot, update *models.Update) {
+	if update.CallbackQuery == nil {
+		return
+	}
+	nStr := strings.TrimPrefix(update.CallbackQuery.Data, cbSharePctPrefix)
+	n, err := strconv.Atoi(nStr)
+	if err != nil {
+		return
+	}
+	handleSharePctSet(ctx, b, update, n)
+}
+
+func handleToggleShareCallback(ctx context.Context, b *tgbot.Bot, update *models.Update) {
+	handleToggleShare(ctx, b, update)
 }

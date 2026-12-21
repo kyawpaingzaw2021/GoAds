@@ -175,7 +175,20 @@ CREATE TABLE IF NOT EXISTS audit_log (
 );
 `
 	_, err := DB.Exec(schema)
-	return err
+	if err != nil {
+		return err
+	}
+
+	// ✅ Migration: stats_daily.shares (for share feature)
+	var hasShares int
+	_ = DB.QueryRow(`SELECT COUNT(*) FROM pragma_table_info('stats_daily') WHERE name='shares'`).Scan(&hasShares)
+	if hasShares == 0 {
+		if _, err := DB.Exec(`ALTER TABLE stats_daily ADD COLUMN shares INTEGER DEFAULT 0`); err != nil {
+			return fmt.Errorf("add shares column: %w", err)
+		}
+	}
+
+	return nil
 }
 
 // ═══════════════════════════════════════════════════════════

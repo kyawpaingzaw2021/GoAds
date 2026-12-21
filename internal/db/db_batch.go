@@ -47,15 +47,16 @@ func statsLoop() {
 			return
 		}
 		stmt, err := tx.Prepare(`INSERT INTO stats_daily
-			(date, channel, owner_id, joined, views, reactions, ads_viewed, clicks, ads_joined)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+			(date, channel, owner_id, joined, views, reactions, ads_viewed, clicks, ads_joined, shares)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 			ON CONFLICT(date, channel, owner_id) DO UPDATE SET
 				joined     = joined     + excluded.joined,
 				views      = views      + excluded.views,
 				reactions  = reactions  + excluded.reactions,
 				ads_viewed = ads_viewed + excluded.ads_viewed,
 				clicks     = clicks     + excluded.clicks,
-				ads_joined = ads_joined + excluded.ads_joined`)
+				ads_joined = ads_joined + excluded.ads_joined,
+				shares     = shares     + excluded.shares`)
 		if err != nil {
 			_ = tx.Rollback()
 			return
@@ -63,7 +64,7 @@ func statsLoop() {
 		for k, d := range pending {
 			_, _ = stmt.Exec(k.date, k.channel, k.owner,
 				d.Joined, d.Views, d.Reactions,
-				d.AdsViewed, d.Clicks, d.AdsJoined)
+				d.AdsViewed, d.Clicks, d.AdsJoined, d.Shares)
 		}
 		_ = stmt.Close()
 		if err := tx.Commit(); err == nil {
@@ -87,6 +88,7 @@ func statsLoop() {
 			d.AdsViewed += it.delta.AdsViewed
 			d.Clicks += it.delta.Clicks
 			d.AdsJoined += it.delta.AdsJoined
+			d.Shares += it.delta.Shares
 			pending[k] = d
 			if len(pending) >= maxKeys {
 				flush()

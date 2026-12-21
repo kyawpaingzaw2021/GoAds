@@ -61,6 +61,7 @@ func handleStatsMy(ctx context.Context, b *tgbot.Bot, update *models.Update) {
 	sb.WriteString(fmt.Sprintf("❤️ Reactions : <b>%d</b>\n", s.Reactions))
 	sb.WriteString(fmt.Sprintf("📢 Ads View  : <b>%d</b>\n", s.AdsViewed))
 	sb.WriteString(fmt.Sprintf("🖱️ Clicks    : <b>%d</b>\n", s.Clicks))
+	sb.WriteString(fmt.Sprintf("📤 Shares    : <b>%d</b>\n", s.Shares))
 	sb.WriteString(fmt.Sprintf("🔗 Ads Join  : <b>%d</b>", s.AdsJoined))
 
 	var rows [][]models.InlineKeyboardButton
@@ -103,6 +104,7 @@ func handleStatsAll(ctx context.Context, b *tgbot.Bot, update *models.Update) {
 	sb.WriteString(fmt.Sprintf("❤️ Reactions : <b>%d</b>\n", s.Reactions))
 	sb.WriteString(fmt.Sprintf("📢 Ads View  : <b>%d</b>\n", s.AdsViewed))
 	sb.WriteString(fmt.Sprintf("🖱️ Clicks    : <b>%d</b>\n", s.Clicks))
+	sb.WriteString(fmt.Sprintf("📤 Shares    : <b>%d</b>\n", s.Shares))
 	sb.WriteString(fmt.Sprintf("🔗 Ads Join  : <b>%d</b>", s.AdsJoined))
 
 	kb := &models.InlineKeyboardMarkup{

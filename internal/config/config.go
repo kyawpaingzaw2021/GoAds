@@ -38,11 +38,17 @@ type WatchAds struct {
 	ClickRate float64 `json:"clickRate"`
 }
 
+type SharePosts struct {
+	Enabled    bool `json:"enabled"`
+	Percentage int  `json:"percentage"`
+}
+
 type Features struct {
 	JoinChannel  bool         `json:"joinChannel"`
 	ViewPosts    ViewPosts    `json:"viewPosts"`
 	SendReaction SendReaction `json:"sendReaction"`
 	WatchAds     WatchAds     `json:"watchAds"`
+	SharePosts   SharePosts   `json:"sharePosts"`
 }
 
 type Limits struct {

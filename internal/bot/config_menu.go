@@ -40,6 +40,7 @@ func handleConfigMenu(ctx context.Context, b *tgbot.Bot, update *models.Update) 
 	sb.WriteString(fmt.Sprintf("📄 View      : %d%%\n", viewPct))
 	sb.WriteString(fmt.Sprintf("❤️ React     : %d%%\n", reactPct))
 	sb.WriteString(fmt.Sprintf("📢 Ads Click : %d%%\n", clickPct))
+	sb.WriteString(fmt.Sprintf("📤 Share     : %d%% (%s)\n", f.SharePosts.Percentage, emojiOnOff(f.SharePosts.Enabled)))
 	sb.WriteString(fmt.Sprintf("📊 Post Count: %d\n", l.PostCount))
 	sb.WriteString(fmt.Sprintf("⚡ Concurrency: %d", bt.Concurrency))
 
@@ -49,6 +50,7 @@ func handleConfigMenu(ctx context.Context, b *tgbot.Bot, update *models.Update) 
 			{{Text: fmt.Sprintf("📄 View: %d%%", viewPct), CallbackData: "view_pct_menu"}},
 			{{Text: fmt.Sprintf("❤️ React: %d%%", reactPct), CallbackData: "react_pct_menu"}},
 			{{Text: fmt.Sprintf("📢 Ads Click: %d%%", clickPct), CallbackData: "ads_click_menu"}},
+			{{Text: fmt.Sprintf("📤 Share: %d%% %s", f.SharePosts.Percentage, emojiOnOff(f.SharePosts.Enabled)), CallbackData: "share_pct_menu"}},
 			{{Text: fmt.Sprintf("📊 Post Count: %d", l.PostCount), CallbackData: "post_count_menu"}},
 			{{Text: fmt.Sprintf("⚡ Concurrency: %d", bt.Concurrency), CallbackData: "concurrency_menu"}},
 			{{Text: "🔙 Back", CallbackData: "menu_back"}},
@@ -527,4 +529,114 @@ func emojiOnOff(b bool) string {
 		return "✅"
 	}
 	return "❌"
+}
+
+// ═══════════════════════════════════════════════════════════
+// Share pct menu + toggle
+// ═══════════════════════════════════════════════════════════
+
+func handleSharePctMenu(ctx context.Context, b *tgbot.Bot, update *models.Update) {
+	answerCb(ctx, b, update)
+	from := userFromUpdate(update)
+	if from == nil {
+		return
+	}
+	user, _ := db.GetUser(strconv.FormatInt(from.ID, 10))
+	if user == nil || user.Role != "superadmin" {
+		return
+	}
+
+	cfg := config.Get()
+	enabled := cfg.Features.SharePosts.Enabled
+	cur := cfg.Features.SharePosts.Percentage
+
+	text := fmt.Sprintf(
+		"📤 <b>SHARE</b>\n\n"+
+			"Status: <b>%s</b>\n"+
+			"Share rate: <b>%d%%</b>\n\n"+
+			"Viewed posts ရဲ့ %d%% ကို Saved Messages ကို forward လုပ်မည်\n"+
+			"(external chat ကို မပို့ — ကိုယ့် account ထဲပဲ)",
+		emojiOnOff(enabled), cur, cur,
+	)
+
+	var rows [][]models.InlineKeyboardButton
+	rows = append(rows, []models.InlineKeyboardButton{
+		{Text: fmt.Sprintf("Toggle: %s", emojiOnOff(enabled)), CallbackData: "toggle_share"},
+	})
+
+	// Share % presets: 0, 5, 10, 20, 30, 50
+	presets := []int{0, 5, 10, 20, 30, 50}
+	var row []models.InlineKeyboardButton
+	for _, p := range presets {
+		label := fmt.Sprintf("%d%%", p)
+		if p == cur {
+			label = "✅ " + label
+		}
+		row = append(row, models.InlineKeyboardButton{
+			Text:         label,
+			CallbackData: fmt.Sprintf("%s%d", cbSharePctPrefix, p),
+		})
+		if len(row) == 3 {
+			rows = append(rows, row)
+			row = nil
+		}
+	}
+	if len(row) > 0 {
+		rows = append(rows, row)
+	}
+	rows = append(rows, []models.InlineKeyboardButton{
+		{Text: "🔙 Back", CallbackData: "config_menu"},
+	})
+
+	editOrSend(ctx, b, update, text, &models.InlineKeyboardMarkup{InlineKeyboard: rows})
+}
+
+func handleSharePctSet(ctx context.Context, b *tgbot.Bot, update *models.Update, pct int) {
+	answerCb(ctx, b, update)
+	from := userFromUpdate(update)
+	if from == nil {
+		return
+	}
+	userID := strconv.FormatInt(from.ID, 10)
+	user, _ := db.GetUser(userID)
+	if user == nil || user.Role != "superadmin" {
+		return
+	}
+	if pct < 0 || pct > 100 {
+		return
+	}
+
+	cfg := config.Get()
+	cfg.Features.SharePosts.Enabled = pct > 0
+	cfg.Features.SharePosts.Percentage = pct
+	if err := config.Save(cfg); err != nil {
+		editOrSend(ctx, b, update, fmt.Sprintf("❌ Save: %s", err.Error()), BackInline("config_menu"))
+		return
+	}
+	_ = db.Audit("config_set", userID, map[string]any{"key": "sharePct", "val": pct})
+
+	handleSharePctMenu(ctx, b, update)
+}
+
+func handleToggleShare(ctx context.Context, b *tgbot.Bot, update *models.Update) {
+	answerCb(ctx, b, update)
+	from := userFromUpdate(update)
+	if from == nil {
+		return
+	}
+	userID := strconv.FormatInt(from.ID, 10)
+	user, _ := db.GetUser(userID)
+	if user == nil || user.Role != "superadmin" {
+		return
+	}
+
+	cfg := config.Get()
+	cfg.Features.SharePosts.Enabled = !cfg.Features.SharePosts.Enabled
+	if err := config.Save(cfg); err != nil {
+		editOrSend(ctx, b, update, fmt.Sprintf("❌ Save: %s", err.Error()), BackInline("config_menu"))
+		return
+	}
+	_ = db.Audit("config_toggle", userID, map[string]any{"key": "sharePosts", "val": cfg.Features.SharePosts.Enabled})
+
+	handleSharePctMenu(ctx, b, update)
 }

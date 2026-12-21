@@ -49,6 +49,7 @@ const (
 	cbViewPctPrefix     = "view_pct_"
 	cbReactPctPrefix    = "react_pct_"
 	cbAdsClickPrefix    = "ads_click_"
+	cbSharePctPrefix    = "share_pct_"
 	cbPostCountPrefix   = "pc_"
 	cbConcurrencyPrefix = "cc_"
 )

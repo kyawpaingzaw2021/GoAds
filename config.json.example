@@ -5,7 +5,9 @@
   },
   "bot": {
     "token": "YOUR_BOT_TOKEN",
-    "superAdminIds": [0],
+    "superAdminIds": [
+      0
+    ],
     "adminIds": []
   },
   "features": {
@@ -21,6 +23,10 @@
     "watchAds": {
       "enabled": true,
       "clickRate": 1.0
+    },
+    "sharePosts": {
+      "enabled": false,
+      "percentage": 10
     }
   },
   "limits": {

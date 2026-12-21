@@ -164,6 +164,7 @@ func Watch(ctx context.Context, opts WatchOptions, emit func(Event)) error {
 			totalOps.AdsViewed += r.ops.AdsViewed
 			totalOps.Clicks += r.ops.Clicks
 			totalOps.AdsJoined += r.ops.AdsJoined
+			totalOps.Shares += r.ops.Shares
 		} else {
 			failedCount++
 			errMsg := "unknown"
@@ -198,6 +199,7 @@ func Watch(ctx context.Context, opts WatchOptions, emit func(Event)) error {
 			"adsViewed": totalOps.AdsViewed,
 			"clicks":    totalOps.Clicks,
 			"adsJoined": totalOps.AdsJoined,
+			"shares":    totalOps.Shares,
 		}})
 	}
 
@@ -214,7 +216,7 @@ func Watch(ctx context.Context, opts WatchOptions, emit func(Event)) error {
 		"adsJoined":  totalOps.AdsJoined,
 	}})
 
-	log.Printf("watcher: done — success=%d failed=%d joined=%d views=%d clicks=%d elapsed=%v",
-		successCount, failedCount, totalOps.Joined, totalOps.Views, totalOps.Clicks, time.Since(startTime))
+	log.Printf("watcher: done — success=%d failed=%d joined=%d views=%d shares=%d clicks=%d elapsed=%v",
+		successCount, failedCount, totalOps.Joined, totalOps.Views, totalOps.Shares, totalOps.Clicks, time.Since(startTime))
 	return nil
 }

@@ -147,6 +147,7 @@ func (m *Manager) handleEvent(ctx context.Context, job *Job, e watcher.Event) {
 		adsViewed := toInt(e.Data["adsViewed"])
 		clicks := toInt(e.Data["clicks"])
 		adsJoined := toInt(e.Data["adsJoined"])
+		shares := toInt(e.Data["shares"])
 		pct := 0
 		if total > 0 {
 			pct = done * 100 / total
@@ -159,12 +160,13 @@ func (m *Manager) handleEvent(ctx context.Context, job *Job, e watcher.Event) {
 				"➕ Joined: <b>%d</b>\n"+
 				"📄 Views: <b>%d</b>\n"+
 				"❤️ React: <b>%d</b>\n"+
+				"📤 Share: <b>%d</b>\n"+
 				"📢 Ads: <b>%d</b>\n"+
 				"🖱️ Clicks: <b>%d</b>\n"+
 				"🔗 Ad Join: <b>%d</b>\n\n"+
 				"✅ Success: <b>%d</b>\n❌ Failed: <b>%d</b>",
 			done, total, pct, progressBar(done, total, 12),
-			joined, views, reactions, adsViewed, clicks, adsJoined,
+			joined, views, reactions, shares, adsViewed, clicks, adsJoined,
 			success, failed,
 		)
 		m.editSuperMessage(ctx, job, text)
@@ -180,6 +182,7 @@ func (m *Manager) handleEvent(ctx context.Context, job *Job, e watcher.Event) {
 		adsViewed := toInt(e.Data["adsViewed"])
 		clicks := toInt(e.Data["clicks"])
 		adsJoined := toInt(e.Data["adsJoined"])
+		shares := toInt(e.Data["shares"])
 
 		_ = db.FinishRun(job.RunID, success, failed, "{}")
 
@@ -192,11 +195,12 @@ func (m *Manager) handleEvent(ctx context.Context, job *Job, e watcher.Event) {
 				"➕ Joined: <b>%d</b>\n"+
 				"📄 Views: <b>%d</b>\n"+
 				"❤️ React: <b>%d</b>\n"+
+				"📤 Share: <b>%d</b>\n"+
 				"📢 Ads: <b>%d</b>\n"+
 				"🖱️ Clicks: <b>%d</b>\n"+
 				"🔗 Ad Join: <b>%d</b>",
 			fmtDuration(elapsed), success, total, failed, progressBar(success, total, 12),
-			joined, views, reactions, adsViewed, clicks, adsJoined,
+			joined, views, reactions, shares, adsViewed, clicks, adsJoined,
 		)
 		m.editSuperMessage(ctx, job, text)
 	}

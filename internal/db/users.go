@@ -403,22 +403,24 @@ type StatsDelta struct {
 	AdsViewed int
 	Clicks    int
 	AdsJoined int
+	Shares    int
 }
 
 func UpdateStats(date, channel, owner string, d StatsDelta) error {
 	_, err := DB.Exec(`INSERT INTO stats_daily
-		(date, channel, owner_id, joined, views, reactions, ads_viewed, clicks, ads_joined)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+		(date, channel, owner_id, joined, views, reactions, ads_viewed, clicks, ads_joined, shares)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT(date, channel, owner_id) DO UPDATE SET
 			joined     = joined     + excluded.joined,
 			views      = views      + excluded.views,
 			reactions  = reactions  + excluded.reactions,
 			ads_viewed = ads_viewed + excluded.ads_viewed,
 			clicks     = clicks     + excluded.clicks,
-			ads_joined = ads_joined + excluded.ads_joined`,
+			ads_joined = ads_joined + excluded.ads_joined,
+			shares     = shares     + excluded.shares`,
 		date, channel, owner,
 		d.Joined, d.Views, d.Reactions,
-		d.AdsViewed, d.Clicks, d.AdsJoined,
+		d.AdsViewed, d.Clicks, d.AdsJoined, d.Shares,
 	)
 	return err
 }
@@ -431,8 +433,9 @@ func StatsAll() (*StatsDelta, error) {
 		COALESCE(SUM(reactions),0),
 		COALESCE(SUM(ads_viewed),0),
 		COALESCE(SUM(clicks),0),
-		COALESCE(SUM(ads_joined),0)
-		FROM stats_daily`).Scan(&d.Joined, &d.Views, &d.Reactions, &d.AdsViewed, &d.Clicks, &d.AdsJoined)
+		COALESCE(SUM(ads_joined),0),
+		COALESCE(SUM(shares),0)
+		FROM stats_daily`).Scan(&d.Joined, &d.Views, &d.Reactions, &d.AdsViewed, &d.Clicks, &d.AdsJoined, &d.Shares)
 	return &d, err
 }
 
@@ -444,9 +447,10 @@ func StatsByOwner(ownerID string) (*StatsDelta, error) {
 		COALESCE(SUM(reactions),0),
 		COALESCE(SUM(ads_viewed),0),
 		COALESCE(SUM(clicks),0),
-		COALESCE(SUM(ads_joined),0)
+		COALESCE(SUM(ads_joined),0),
+		COALESCE(SUM(shares),0)
 		FROM stats_daily WHERE owner_id = ?`, ownerID).
-		Scan(&d.Joined, &d.Views, &d.Reactions, &d.AdsViewed, &d.Clicks, &d.AdsJoined)
+		Scan(&d.Joined, &d.Views, &d.Reactions, &d.AdsViewed, &d.Clicks, &d.AdsJoined, &d.Shares)
 	return &d, err
 }
 
@@ -459,7 +463,7 @@ func StatsByChannel() ([]ChannelStats, error) {
 	rows, err := DB.Query(`SELECT
 		channel,
 		SUM(joined), SUM(views), SUM(reactions),
-		SUM(ads_viewed), SUM(clicks), SUM(ads_joined)
+		SUM(ads_viewed), SUM(clicks), SUM(ads_joined), SUM(shares)
 		FROM stats_daily
 		GROUP BY channel
 		ORDER BY SUM(views) DESC`)
@@ -473,7 +477,7 @@ func StatsByChannel() ([]ChannelStats, error) {
 		if err := rows.Scan(
 			&c.Channel,
 			&c.Joined, &c.Views, &c.Reactions,
-			&c.AdsViewed, &c.Clicks, &c.AdsJoined,
+			&c.AdsViewed, &c.Clicks, &c.AdsJoined, &c.Shares,
 		); err != nil {
 			return nil, err
 		}
