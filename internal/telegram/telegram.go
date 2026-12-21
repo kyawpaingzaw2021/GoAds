@@ -7,7 +7,7 @@ import (
 
 	gotelegram "github.com/gotd/td/telegram"
 
-	"github.com/goads/tgads/internal/device"
+	"github.com/kyawpaingzaw2021/GoAds/internal/device"
 )
 
 // DeviceConfig — convert our device pool entry to gotd's DeviceConfig

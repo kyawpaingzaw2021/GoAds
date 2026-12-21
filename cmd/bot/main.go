@@ -13,10 +13,10 @@ import (
 	_ "github.com/google/uuid"
 	"github.com/joho/godotenv"
 
-	"github.com/goads/tgads/internal/behavior"
-	"github.com/goads/tgads/internal/bot"
-	"github.com/goads/tgads/internal/config"
-	"github.com/goads/tgads/internal/db"
+	"github.com/kyawpaingzaw2021/GoAds/internal/behavior"
+	"github.com/kyawpaingzaw2021/GoAds/internal/bot"
+	"github.com/kyawpaingzaw2021/GoAds/internal/config"
+	"github.com/kyawpaingzaw2021/GoAds/internal/db"
 )
 
 func main() {

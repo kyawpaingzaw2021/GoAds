@@ -1,4 +1,4 @@
-module github.com/goads/tgads
+module github.com/kyawpaingzaw2021/GoAds
 
 go 1.26.0
 

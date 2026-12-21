@@ -10,11 +10,11 @@ import (
 
 	"github.com/gotd/td/tg"
 
-	"github.com/goads/tgads/internal/behavior"
-	"github.com/goads/tgads/internal/config"
-	"github.com/goads/tgads/internal/db"
-	"github.com/goads/tgads/internal/device"
-	"github.com/goads/tgads/internal/telegram"
+	"github.com/kyawpaingzaw2021/GoAds/internal/behavior"
+	"github.com/kyawpaingzaw2021/GoAds/internal/config"
+	"github.com/kyawpaingzaw2021/GoAds/internal/db"
+	"github.com/kyawpaingzaw2021/GoAds/internal/device"
+	"github.com/kyawpaingzaw2021/GoAds/internal/telegram"
 )
 
 // Operations — per-account operation counts

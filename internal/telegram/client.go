@@ -9,8 +9,8 @@ import (
 	gotelegram "github.com/gotd/td/telegram"
 	"github.com/gotd/td/telegram/dcs"
 
-	"github.com/goads/tgads/internal/config"
-	"github.com/goads/tgads/internal/device"
+	"github.com/kyawpaingzaw2021/GoAds/internal/config"
+	"github.com/kyawpaingzaw2021/GoAds/internal/device"
 )
 
 // SessionsDir — {dataDir}/sessions (file-based session storage per account)

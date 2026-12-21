@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goads/tgads/internal/config"
+	"github.com/kyawpaingzaw2021/GoAds/internal/config"
 )
 
 func TestIsAuthErr(t *testing.T) {

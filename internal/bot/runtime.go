@@ -6,7 +6,7 @@ import (
 
 	tgbot "github.com/go-telegram/bot"
 
-	"github.com/goads/tgads/internal/jobs"
+	"github.com/kyawpaingzaw2021/GoAds/internal/jobs"
 )
 
 // Runtime holds shared runtime state for the bot process.

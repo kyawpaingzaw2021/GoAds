@@ -9,8 +9,8 @@ import (
 	tgbot "github.com/go-telegram/bot"
 	"github.com/go-telegram/bot/models"
 
-	"github.com/goads/tgads/internal/db"
-	"github.com/goads/tgads/internal/scheduler"
+	"github.com/kyawpaingzaw2021/GoAds/internal/db"
+	"github.com/kyawpaingzaw2021/GoAds/internal/scheduler"
 )
 
 // defaultSchedulerCallback — fires when schedule ticks

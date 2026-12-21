@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/goads/tgads/internal/db"
+	"github.com/kyawpaingzaw2021/GoAds/internal/db"
 )
 
 func TestSanitize(t *testing.T) {

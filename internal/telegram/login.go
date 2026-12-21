@@ -10,7 +10,7 @@ import (
 	"github.com/gotd/td/telegram/auth"
 	"github.com/gotd/td/tg"
 
-	"github.com/goads/tgads/internal/device"
+	"github.com/kyawpaingzaw2021/GoAds/internal/device"
 )
 
 const LoginTimeout = 30 * time.Second

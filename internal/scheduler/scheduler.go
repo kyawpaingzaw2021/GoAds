@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/goads/tgads/internal/config"
+	"github.com/kyawpaingzaw2021/GoAds/internal/config"
 )
 
 var (

@@ -13,10 +13,10 @@ import (
 	tgbot "github.com/go-telegram/bot"
 	"github.com/go-telegram/bot/models"
 
-	"github.com/goads/tgads/internal/config"
-	"github.com/goads/tgads/internal/db"
-	"github.com/goads/tgads/internal/device"
-	"github.com/goads/tgads/internal/telegram"
+	"github.com/kyawpaingzaw2021/GoAds/internal/config"
+	"github.com/kyawpaingzaw2021/GoAds/internal/db"
+	"github.com/kyawpaingzaw2021/GoAds/internal/device"
+	"github.com/kyawpaingzaw2021/GoAds/internal/telegram"
 )
 
 const sessionPageSize = 15

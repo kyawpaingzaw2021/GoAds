@@ -2,6 +2,22 @@
 
 High-performance Telegram ads automation bot — built in Go for scale (1000+ accounts on a single VPS).
 
+## ⚠️ Disclaimer
+
+This project is provided **for educational and research purposes only**.
+It demonstrates Telegram MTProto automation, session management, proxy pooling,
+and human-like behavior simulation.
+
+**The authors do not encourage or endorse:**
+- Spamming, fake engagement, or artificially inflating views/reactions
+- Violating [Telegram's Terms of Service](https://telegram.org/tos)
+- Clicking sponsored ads without genuine interest (ad fraud)
+
+Users are solely responsible for how they use this software.
+Use it only on accounts you own and in compliance with all applicable laws
+and platform policies. The authors assume no liability for account bans,
+legal consequences, or damages resulting from use of this software.
+
 ## Features
 
 - **MTProto Client** — `gotd/td` v0.180 (API layer 234), device fingerprint, SOCKS5 proxy support
