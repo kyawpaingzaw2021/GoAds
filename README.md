@@ -44,7 +44,7 @@ legal consequences, or damages resulting from use of this software.
 ## Installation
 
 ```bash
-git clone https://github.com/USERNAME/tgads.git
+git clone https://github.com/kyawpaingzaw2021/GoAds.git
 cd tgads
 
 # Configure
