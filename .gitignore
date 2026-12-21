@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════
+# SENSITIVE — NEVER COMMIT
+# ═══════════════════════════════════════════════════════════
+
+# Config with real credentials (apiId, apiHash, token)
+/config.json
+/.env
+
+# Data — sessions (= full account access!), DB, proxies, backups
+/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.session
+proxies.txt
+healthcheck.log
+backup.log
+
+# ═══════════════════════════════════════════════════════════
+# Build artifacts
+# ═══════════════════════════════════════════════════════════
+/bin/
+*.exe
+*.test
+*.out
+/vendor/
+
+# ═══════════════════════════════════════════════════════════
+# OS / IDE / Editor
+# ═══════════════════════════════════════════════════════════
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+
+# ═══════════════════════════════════════════════════════════
+# Logs / Temp
+# ═══════════════════════════════════════════════════════════
+*.log
+/tmp/

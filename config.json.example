@@ -1,0 +1,43 @@
+{
+  "api": {
+    "apiId": 0,
+    "apiHash": "YOUR_API_HASH"
+  },
+  "bot": {
+    "token": "YOUR_BOT_TOKEN",
+    "superAdminIds": [0],
+    "adminIds": []
+  },
+  "features": {
+    "joinChannel": true,
+    "viewPosts": {
+      "enabled": true,
+      "percentage": 70
+    },
+    "sendReaction": {
+      "enabled": true,
+      "percentage": 50
+    },
+    "watchAds": {
+      "enabled": true,
+      "clickRate": 1.0
+    }
+  },
+  "limits": {
+    "postCount": 10
+  },
+  "batch": {
+    "concurrency": 25
+  },
+  "proxy": {
+    "concurrency": 20,
+    "timeout": 5000
+  },
+  "schedule": {
+    "enabled": false,
+    "interval": 1
+  },
+  "targets": {
+    "channels": []
+  }
+}
